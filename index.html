@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معركة جَناق قَلعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6ec;--bg2:#f5ede0;--gold:#b8922a;--gl:#e8c97a;--gp:#faf0d0;--tx:#2c1a0e;--txl:#5a3e28;--card:#fffdf7;--sh:rgba(100,60,10,0.13);--r:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Naskh Arabic',serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+.container{max-width:940px;margin:0 auto;padding:0 16px;}
+header{background:linear-gradient(135deg,#1a0a00,#3d1f00,#1a0a00);padding:44px 0 32px;text-align:center;border-bottom:3px solid var(--gold);}
+header h1{font-size:clamp(1.8rem,5vw,2.7rem);color:var(--gl);font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5);}
+header p{font-family:'Lato',sans-serif;font-size:.9rem;color:#c9a86c;margin-top:8px;letter-spacing:2px;direction:ltr;}
+.badge{display:inline-block;background:var(--gold);color:#fff;font-family:'Lato',sans-serif;font-size:.72rem;padding:3px 14px;border-radius:20px;margin-top:10px;letter-spacing:1px;}
+section{padding:44px 0 10px;}
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.sec-title h2{font-size:1.35rem;font-weight:700;}
+.sec-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),#e8b84b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;box-shadow:0 3px 10px rgba(184,146,42,.3);}
+.divider{flex:1;height:1px;background:linear-gradient(90deg,var(--gl),transparent);}
+/* DIALOGUE */
+.dlg-card{background:var(--card);border-radius:var(--r);box-shadow:0 4px 20px var(--sh);padding:26px 28px;border:1px solid rgba(184,146,42,.2);font-size:1.15rem;line-height:2.5;}
+.dline{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;}
+.spk{display:inline-flex;align-items:center;padding:3px 14px;border-radius:20px;font-size:.88rem;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.poem-block{background:linear-gradient(135deg,#1a0a00,#2d1500);border-radius:var(--r);padding:20px 24px;margin:6px 0;border-right:4px solid var(--gold);line-height:3;}
+.poem-line{display:block;text-align:center;}
+/* SENTENCE CARDS */
+.gtbar{display:flex;justify-content:flex-end;margin-bottom:14px;}
+.btn{font-family:'Lato',sans-serif;font-size:.8rem;padding:6px 15px;border-radius:20px;border:1.5px solid;cursor:pointer;transition:all .25s ease;font-weight:700;display:inline-flex;align-items:center;gap:4px;}
+.bg{border-color:var(--gold);color:var(--gold);background:transparent;}
+.bg:hover{background:var(--gold);color:#fff;}
+.bs{font-size:.72rem;padding:4px 11px;}
+.sc{background:var(--card);border-radius:var(--r);box-shadow:0 3px 14px var(--sh);border:1px solid rgba(184,146,42,.15);margin-bottom:16px;overflow:hidden;}
+.sh2{padding:14px 18px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:1px solid rgba(184,146,42,.12);}
+.sar{font-size:1.12rem;line-height:2.2;flex:1;}
+.sctl{padding:9px 18px;display:flex;gap:8px;flex-wrap:wrap;background:rgba(184,146,42,.04);border-bottom:1px solid rgba(184,146,42,.08);}
+.wg{padding:12px 16px;display:flex;flex-wrap:wrap;gap:7px;direction:rtl;}
+.wc{display:inline-flex;flex-direction:column;align-items:center;border-radius:9px;padding:6px 10px;font-size:.93rem;min-width:52px;text-align:center;position:relative;}
+.war{font-size:1.02rem;font-weight:600;line-height:1;}
+.wen{font-family:'Lato',sans-serif;font-size:.66rem;margin-top:4px;transition:opacity .25s,max-height .25s;max-height:28px;opacity:1;}
+.wc.ht .wen{opacity:0;max-height:0;margin-top:0;}
+.wc:hover .wen{opacity:1!important;max-height:28px!important;margin-top:4px!important;}
+.ft{padding:0 18px;overflow:hidden;max-height:0;transition:all .3s ease;}
+.ft.vis{max-height:100px;padding:10px 18px;}
+.ft p{font-family:'Lato',sans-serif;font-size:.92rem;color:var(--txl);background:var(--gp);padding:9px 14px;border-radius:8px;border-right:3px solid var(--gl);direction:ltr;text-align:left;line-height:1.6;}
+/* Q&A */
+.qa{background:var(--card);border-radius:var(--r);box-shadow:0 3px 14px var(--sh);border:1px solid rgba(184,146,42,.15);margin-bottom:14px;overflow:hidden;}
+.qq{padding:15px 20px;font-size:1.08rem;font-weight:600;display:flex;align-items:center;gap:10px;}
+.qn{background:var(--gold);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;font-size:.82rem;font-weight:700;flex-shrink:0;}
+.qbtns{padding:8px 20px 12px;display:flex;gap:8px;flex-wrap:wrap;}
+.qp{max-height:0;overflow:hidden;transition:all .3s ease;padding:0 20px;}
+.qp.vis{max-height:180px;padding:10px 20px 14px;}
+.qpi{background:var(--gp);border-radius:9px;padding:11px 14px;border-right:3px solid var(--gl);font-size:.93rem;line-height:1.8;}
+.qpi .enp{font-family:'Lato',sans-serif;direction:ltr;color:var(--txl);font-size:.86rem;margin-top:4px;display:block;text-align:left;}
+/* GAMES */
+.game{background:var(--card);border-radius:var(--r);box-shadow:0 4px 20px var(--sh);border:1px solid rgba(184,146,42,.2);padding:22px 24px;margin-bottom:24px;}
+.gtitle{font-size:1.18rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.gbadge{font-family:'Lato',sans-serif;font-size:.68rem;background:var(--gold);color:#fff;padding:2px 9px;border-radius:9px;}
+.gsub{font-family:'Lato',sans-serif;font-size:.8rem;color:var(--txl);margin-bottom:14px;direction:ltr;text-align:left;}
+.gstat{font-family:'Lato',sans-serif;font-size:.8rem;color:var(--txl);margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;}
+.stat{background:var(--gp);padding:3px 11px;border-radius:7px;}
+.stat span{font-weight:700;color:var(--gold);}
+/* FLASHCARDS - new list style */
+.fcg{display:flex;flex-direction:column;gap:8px;}
+.fc{border-radius:11px;overflow:hidden;border:1.5px solid rgba(184,146,42,.22);background:var(--card);cursor:pointer;transition:box-shadow .2s;}
+.fc:hover:not(.fcm){box-shadow:0 4px 16px var(--sh);}
+.fc-front{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(90deg,#2c1a0e,#3d2208);gap:10px;}
+.fc-front .ar{font-size:1.12rem;color:var(--gl);font-weight:600;}
+.fc-front .hint{font-family:'Lato',sans-serif;font-size:.7rem;color:rgba(255,255,255,.4);}
+.fc-back{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s ease;padding:0 18px;background:#f0faf5;border-top:0px solid #b2dfdb;}
+.fc.fl .fc-back{max-height:60px;padding:11px 18px;border-top:1px solid #b2dfdb;}
+.fc-back .tr-txt{font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;color:#1b5e20;display:flex;align-items:center;justify-content:space-between;}
+.fc-back .tr-txt .mastbtn2{font-size:.7rem;padding:3px 11px;border-radius:8px;border:1.5px solid #2e7d32;color:#2e7d32;background:transparent;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;transition:all .2s;white-space:nowrap;}
+.fc-back .tr-txt .mastbtn2:hover{background:#2e7d32;color:#fff;}
+.fcm{opacity:.45;pointer-events:none;filter:grayscale(0.4);}
+.fcm .fc-front{background:linear-gradient(90deg,#1a3320,#1a4428);}
+.fcm-label{font-family:'Lato',sans-serif;font-size:.68rem;color:#7fffd4;letter-spacing:.5px;}
+.fcctl{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;}
+.bs2{font-size:.68rem;padding:4px 10px;border-radius:12px;border:1.5px solid;cursor:pointer;font-family:'Lato',sans-serif;font-weight:700;transition:all .2s;}
+.bs2g{border-color:var(--gold);color:var(--gold);background:transparent;}
+.bs2g:hover{background:var(--gold);color:#fff;}
+.bs2s{border-color:#2e7d32;color:#2e7d32;background:transparent;}
+.bs2s:hover{background:#2e7d32;color:#fff;}
+.mastbtn{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);z-index:10;font-size:.58rem;padding:2px 7px;border-radius:8px;border:1px solid #7fffd4;color:#7fffd4;background:rgba(0,80,40,.7);cursor:pointer;white-space:nowrap;}
+/* MATCH */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mcol{display:flex;flex-direction:column;gap:7px;}
+.mi{padding:10px 14px;border-radius:9px;cursor:pointer;border:2px solid rgba(184,146,42,.2);background:var(--bg2);transition:all .25s;font-size:.97rem;text-align:center;user-select:none;min-height:44px;display:flex;align-items:center;justify-content:center;}
+.mi:hover:not(.mat):not(.mw){border-color:var(--gold);background:var(--gp);}
+.mi.ms{border-color:var(--gold);background:var(--gp);box-shadow:0 0 0 3px rgba(184,146,42,.3);}
+.mi.mat{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;font-weight:600;cursor:default;}
+.mi.mw{border-color:#c62828;background:#ffebee;animation:shake .35s ease;}
+.mi .enl{font-family:'Lato',sans-serif;font-size:.85rem;}
+.mctl{margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.stars{font-size:1.2rem;letter-spacing:2px;}
+/* FILL BLANK */
+.fbc{background:var(--bg2);border-radius:11px;padding:16px 20px;margin-bottom:12px;border:1.5px solid rgba(184,146,42,.15);display:none;}
+.fbc.act{display:block;animation:fadein .3s ease;}
+.fbs{font-size:1.08rem;line-height:2;margin-bottom:8px;}
+.fbbl{display:inline-block;min-width:75px;border-bottom:2px solid var(--gold);text-align:center;padding:0 5px;font-weight:700;color:var(--gold);}
+.fbh{font-family:'Lato',sans-serif;font-size:.78rem;color:var(--txl);margin-bottom:10px;direction:ltr;text-align:left;}
+.fbo{display:flex;flex-wrap:wrap;gap:7px;direction:rtl;}
+.fbopt{padding:7px 16px;border-radius:8px;border:2px solid rgba(184,146,42,.3);background:var(--card);cursor:pointer;font-size:.97rem;transition:all .25s;font-family:'Noto Naskh Arabic',serif;}
+.fbopt:hover{border-color:var(--gold);background:var(--gp);}
+.fbopt.cor{border-color:#2e7d32;background:#e8f5e9;color:#1b5e20;font-weight:700;pointer-events:none;}
+.fbopt.wrg{border-color:#c62828;background:#ffebee;color:#b71c1c;animation:shake .3s ease;pointer-events:none;}
+.fbprog{display:flex;gap:5px;margin-bottom:16px;}
+.fbd{width:28px;height:5px;border-radius:3px;background:rgba(184,146,42,.2);transition:background .3s;}
+.fbd.dn{background:var(--gold);}
+.fbd.cur{background:var(--gl);}
+.fbres{text-align:center;display:none;padding:18px;}
+.fbres.vis{display:block;}
+.fbres .sc2{font-size:2.4rem;font-weight:700;color:var(--gold);}
+.fbres .msg{font-family:'Lato',sans-serif;font-size:.95rem;color:var(--txl);margin:5px 0 14px;}
+/* ROUND COMPLETE */
+.rc{text-align:center;padding:18px;display:none;}
+.rc.vis{display:block;}
+.rc .rct{font-size:1.35rem;font-weight:700;color:var(--gold);margin-bottom:5px;}
+.rc .rcs{font-family:'Lato',sans-serif;font-size:.88rem;color:var(--txl);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div style="color:var(--gl);letter-spacing:7px;opacity:.7;margin-bottom:6px;font-size:1.2rem;">✦ ✦ ✦</div>
+    <h1>مَعركة جَناق قَلعة</h1>
+    <p>Çanakkale Savaşı — Etkileşimli Ders</p>
+    <span class="badge">Arapça Diyalog Çalışması</span>
+  </div>
+</header>
+
+<div class="container">
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon">📖</div>
+      <h2>النص الكامل</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="dlg-card" id="dlg"></div>
+  </section>
+
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon">🔤</div>
+      <h2>الجمل مع الترجمة</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gtbar">
+      <button class="btn bg bs" onclick="toggleAll()">👁 Tüm Çevirileri Gizle/Göster</button>
+    </div>
+    <div id="scards"></div>
+  </section>
+
+  <section>
+    <div class="sec-title">
+      <div class="sec-icon">❓</div>
+      <h2>أسئلة وأجوبة</h2>
+      <div class="divider"></div>
+    </div>
+    <div id="qasec"></div>
+  </section>
+
+  <section style="padding-bottom:50px;">
+    <div class="sec-title">
+      <div class="sec-icon">🎮</div>
+      <h2>الألعاب اللغوية</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="game">
+      <div class="gtitle">🃏 بطاقات الذاكرة <span class="gbadge">GAME 1</span></div>
+      <div class="gsub">Çevirmek için kartlara dokun. Öğrendiğinde "Öğrendim" düğmesine bas!</div>
+      <div class="gstat" id="fcstat"></div>
+      <div class="fcg" id="fcg"></div>
+      <div class="fcctl">
+        <button class="bs2 bs2g" onclick="fcShuffle()">🔀 خلط</button>
+        <button class="bs2 bs2s" onclick="fcReset()">↺ جولة جديدة</button>
+      </div>
+      <div class="rc" id="fcrc">
+        <div class="rct">🎉 أحسنت!</div>
+        <div class="rcs">Tur <span id="fcrnd">1</span> tamamlandı! Yeni tur başlıyor…</div>
+      </div>
+    </div>
+
+    <div class="game">
+      <div class="gtitle">🔗 وصل الكلمات <span class="gbadge">GAME 2</span></div>
+      <div class="gsub">Her Arapça kelimeyi Türkçe karşılığıyla eşleştir. Her turda yeni çiftler!</div>
+      <div class="gstat" id="mstat"></div>
+      <div class="mg">
+        <div class="mcol" id="marc"></div>
+        <div class="mcol" id="menc"></div>
+      </div>
+      <div class="mctl">
+        <span class="stars" id="mstars">★★★</span>
+        <button class="bs2 bs2g" onclick="mStart()">🔀 جولة جديدة</button>
+      </div>
+      <div class="rc" id="mrc">
+        <div class="rct">🌟 ممتاز!</div>
+        <div class="rcs">Tur tamamlandı! Yeni çiftler yükleniyor…</div>
+      </div>
+    </div>
+
+    <div class="game">
+      <div class="gtitle">✏️ أكمل الجملة <span class="gbadge">GAME 3</span></div>
+      <div class="gsub">Doğru kelimeyi seç. Her turda 5 rastgele soru!</div>
+      <div class="gstat" id="fbstat"></div>
+      <div class="fbprog" id="fbprog"></div>
+      <div id="fbcards"></div>
+      <div class="fbres" id="fbres">
+        <div class="sc2" id="fbscore"></div>
+        <div class="msg" id="fbmsg"></div>
+        <button class="btn bg" onclick="fbStart()">🔄 جولة جديدة</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+var SPEAKERS = {
+  teacher:  {name:'المعلّمة', color:'#c2185b'},
+  arkan:    {name:'أركان',    color:'#1565c0'},
+  ali:      {name:'عَليّ',   color:'#2e7d32'},
+  muhammad: {name:'مُحَمَّد',color:'#6a1b9a'},
+  hussein:  {name:'حُسَين',  color:'#00695c'}
+};
+
+var COLORS = ['#e53935','#8e24aa','#1565c0','#00838f','#2e7d32','#f57f17','#6d4c41','#d81b60','#37474f','#00695c','#c62828','#4527a0','#1976d2','#00796b','#558b2f'];
+function wc(i){return COLORS[i%COLORS.length];}
+
+var SENTS = [
+  {speaker:'teacher',
+   words:[{a:'يا',e:'Ey'},{a:'طُلّابي',e:'öğrencilerim'},{a:'لِماذا',e:'neden'},{a:'جَناق',e:'Çanakkale'},{a:'قَلعة',e:'(Çanakkale)'},{a:'مَدينة',e:'şehir'},{a:'مُهِمَّة',e:'önemli'},{a:'في',e:'da/de'},{a:'العالَم',e:'dünya'},{a:'الإسلامي',e:'İslam'}],
+   tr:'Öğrencilerim! Çanakkale neden İslam dünyasında önemli bir şehirdir?'},
+  {speaker:'arkan',
+   words:[{a:'لأنَّ',e:'çünkü'},{a:'مَعركة',e:'savaş'},{a:'جَناق',e:'Çanakkale'},{a:'قَلعة',e:'(Çanakkale)'},{a:'كانت',e:'idi'},{a:'مَعركة',e:'savaş'},{a:'حَياة',e:'yaşam'},{a:'أو',e:'ya da'},{a:'مَمات',e:'ölüm'},{a:'بالنِّسبة',e:'için'},{a:'لَنا',e:'bizim için'}],
+   tr:'Çünkü Çanakkale Savaşı bizim için ya yaşam ya ölüm meselesiydi.'},
+  {speaker:'arkan',
+   words:[{a:'وَأصبَحَت',e:'ve oldu'},{a:'الحُروب',e:'savaşlar'},{a:'البَحرِيّة',e:'deniz'},{a:'والبَرِّيّة',e:'ve kara'},{a:'شَديدة',e:'şiddetli'},{a:'فيها',e:'orada'}],
+   tr:'Ve orada deniz ve kara savaşları çok şiddetli bir hal aldı.'},
+  {speaker:'teacher',
+   words:[{a:'أحسَنتَ',e:'Aferin!'},{a:'يا',e:'ey'},{a:'أركان',e:'Arkan'}],
+   tr:'Aferin, Arkan!'},
+  {speaker:'ali',
+   words:[{a:'وَكان',e:'ve idi'},{a:'جَيش',e:'ordu'},{a:'العَدوّ',e:'düşman'},{a:'أقوى',e:'daha güçlü'},{a:'مِن',e:'den'},{a:'جَيشِنا',e:'ordumuzdan'},{a:'وَلَكِن',e:'ama'},{a:'جَيشُنا',e:'ordumuz'},{a:'انتَصَرَ',e:'zafer kazandı'},{a:'نَصرًا',e:'bir zafer'},{a:'عَظيمًا',e:'büyük'},{a:'فيها',e:'orada'}],
+   tr:"Düşman ordusu bizimkinden daha güçlüydü; ama ordumuz orada büyük bir zafer kazandı."},
+  {speaker:'teacher',
+   words:[{a:'صَدَقتَ',e:'doğru söyledin'},{a:'يا',e:'ey'},{a:'عَليّ',e:'Ali'},{a:'تَفَضَّل',e:'buyur'},{a:'يا',e:'ey'},{a:'مُحَمَّد',e:'Muhammed'}],
+   tr:'Doğru söyledin, Ali! Buyur, Muhammed!'},
+  {speaker:'muhammad',
+   words:[{a:'أُستُشهِدَ',e:'şehit oldu'},{a:'فيها',e:'orada'},{a:'جُنود',e:'askerler'},{a:'كَثيرون',e:'çok sayıda'},{a:'وَلَكِنَّهُم',e:'ama onlar'},{a:'كَتَبوا',e:'yazdılar'},{a:'مَلحَمة',e:'destan'},{a:'فَريدة',e:'eşsiz'}],
+   tr:'Orada çok sayıda asker şehit oldu; ama onlar eşsiz bir destan yazdılar.'},
+  {speaker:'hussein',
+   words:[{a:'مُعَلِّمَتي',e:'öğretmenim'},{a:'مِن',e:'mümkün'},{a:'المُمكِن',e:'mü'},{a:'أن',e:'ki'},{a:'أَقرَأ',e:'okuyayım'},{a:'سَطرًا',e:'bir dize'},{a:'من',e:'dan'},{a:'نَشيد',e:'marş'},{a:'الاستِقلال',e:'İstiklal'}],
+   tr:'Öğretmenim, İstiklal Marşı\'ndan bir dize okumam mümkün mü?'},
+  {speaker:'teacher',
+   words:[{a:'طَبعًا',e:'tabii ki'},{a:'يا',e:'ey'},{a:'حُسَين',e:'Hüseyin'},{a:'تَفَضَّل',e:'buyur'}],
+   tr:'Tabii ki, Hüseyin! Buyur!'},
+  {speaker:'hussein',
+   isPoem:true,
+   poemLines:[
+     {words:[{a:'لا',e:'Sanma'},{a:'تَحسَبَنَّ',e:'(sakın)'},{a:'ما',e:'şu'},{a:'تَحتَ',e:'altındaki'},{a:'رِجلَيكَ',e:'ayaklarının'},{a:'تُرابًا',e:'toprak'},{a:'وأيقِنْ',e:'tanı!'}],
+      tr:'Bastığın yerleri toprak diyerek geçme, tanı!'},
+     {words:[{a:'واحتَسِبْ',e:'Düşün'},{a:'لآلاف',e:'binlerce'},{a:'الراقِدين',e:'yatanı'},{a:'مِن',e:'kefensiz'},{a:'دون',e:'(kefensiz)'},{a:'كَفَنْ',e:'kefensiz'}],
+      tr:'Düşün altındaki binlerce kefensiz yatanı.'},
+     {words:[{a:'أنتَ',e:'Sen'},{a:'ابنُ',e:'oğlusun'},{a:'الشَّهيد',e:'şehit'},{a:'لا',e:'incitme'},{a:'تُؤذِ',e:'yazıktır'},{a:'الأجداد',e:'atanı'},{a:'وازكُنْ',e:'atanı:'}],
+      tr:'Sen şehit oğlusun, incitme, yazıktır, atanı:'},
+     {words:[{a:'لا',e:'Verme'},{a:'تُفَرِّط',e:'(vazgeçme)'},{a:'بِجَنَّتِكَ',e:'cennet vatanı'},{a:'وَلَو',e:'alsan da'},{a:'أَعطوكَ',e:'dünyaları'},{a:'الكَونَ',e:'alsan'},{a:'بِلا',e:'bu'},{a:'ثَمَنْ',e:'cennet vatanı'}],
+      tr:'Verme, dünyaları alsan da bu cennet vatanı.'}
+   ],
+   tr:'Bastığın yerleri toprak diyerek geçme, tanı! / Düşün altındaki binlerce kefensiz yatanı. / Sen şehit oğlusun, incitme, yazıktır, atanı: / Verme, dünyaları alsan da bu cennet vatanı.'},
+  {speaker:'teacher',
+   words:[{a:'أحسَنتَ',e:'Aferin!'},{a:'يا',e:'ey'},{a:'حُسَين',e:'Hüseyin'},{a:'ما',e:'ne'},{a:'أجمَلَ',e:'güzel'},{a:'قَرَأتَ',e:'okudun'},{a:'هذا',e:'bu'},{a:'الشِّعر',e:'şiiri'}],
+   tr:'Aferin, Hüseyin! Bu şiiri ne güzel okudun.'}
+];
+
+var QAS = [
+  {q:'١. ما هِيَ الفِكرةُ الرَّئيسة لِلحِوار؟',
+   qt:'Diyaloğun ana fikri nedir?',
+   a:'أهمِّيَّة مَعركة جَناق قَلعة وتَضحِيات الشُّهداء.',
+   at:'Çanakkale Savaşı\'nın önemi ve şehitlerin fedakarlığı.'},
+  {q:'٢. مَن قال «مَعركة جَناق قَلعة كانَت مَعركة حَياة أو مَمات بالنِّسبة لَنا»؟',
+   qt:'Bu sözü kim söyledi?',
+   a:'أركان.',
+   at:'Arkan.'},
+  {q:'٣. كيفَ أجابَ مُحَمَّد عن سُؤال المُعَلِّمة؟',
+   qt:'Muhammed nasıl yanıtladı?',
+   a:'استُشهِدَ فيها جُنودٌ كَثيرون، وكَتَبوا مَلحَمة فَريدة.',
+   at:'Çok asker şehit oldu, eşsiz bir destan yazdılar.'},
+  {q:'٤. هل كان جَيش العَدوّ أقوى مِن جَيشِنا؟',
+   qt:'Düşman ordusu daha güçlü müydü?',
+   a:'نعم، لَكِنَّ جَيشَنا انتَصَرَ.',
+   at:'Evet, ama ordumuz zafer kazandı.'},
+  {q:'٥. مَن قَرَأ الشِّعر؟',
+   qt:'Şiiri kim okudu?',
+   a:'حُسَين.',
+   at:'Hüseyin.'},
+  {q:'٦. مَن كَتَبَ مَلحَمة فَريدة في جَناق قَلعة؟',
+   qt:'Eşsiz destanı kim yazdı?',
+   a:'الجُنود الشُّهداء.',
+   at:'Şehit askerler.'}
+];
+
+var VOCAB = [
+  {a:'مَدينة',e:'şehir'},{a:'مُهِمَّة',e:'önemli'},{a:'العالَم',e:'dünya'},
+  {a:'مَعركة',e:'savaş'},{a:'حَياة',e:'yaşam'},{a:'مَمات',e:'ölüm'},
+  {a:'جَيش',e:'ordu'},{a:'العَدوّ',e:'düşman'},{a:'أقوى',e:'daha güçlü'},
+  {a:'جُنود',e:'askerler'},{a:'انتَصَرَ',e:'zafer kazandı'},{a:'نَصر',e:'zafer'},
+  {a:'مَلحَمة',e:'destan'},{a:'فَريدة',e:'eşsiz'},{a:'نَشيد',e:'marş'},
+  {a:'الاستِقلال',e:'istiklal'},{a:'تُراب',e:'toprak'},{a:'الشَّهيد',e:'şehit'},
+  {a:'الأجداد',e:'atalar'},{a:'جَنَّة',e:'cennet'},{a:'الكَون',e:'evren'},
+  {a:'الحُروب',e:'savaşlar'},{a:'شَديدة',e:'şiddetli'},{a:'كَفَن',e:'kefen'},
+  {a:'طَبعًا',e:'tabii ki'},{a:'تَفَضَّل',e:'buyur'},{a:'صَدَقتَ',e:'doğru söyledin'},{a:'أحسَنتَ',e:'aferin!'}
+];
+
+var FBBANK = [
+  {s:'لأنَّ مَعركة جَناق قَلعة كانت مَعركة ___ أو مَمات',ans:'حَياة',h:'Çanakkale Savaşı ya ___ ya ölüm meselesiydi',opts:['حَياة','نَصر','كَفَن','مَلحَمة']},
+  {s:'وَكان جَيش ___ أقوى مِن جَيشِنا',ans:'العَدوّ',h:'___ ordusu bizimkinden daha güçlüydü',opts:['العَدوّ','الشَّهيد','المُعَلِّمة','الاستِقلال']},
+  {s:'جَيشُنا انتَصَرَ نَصرًا ___ فيها',ans:'عَظيمًا',h:'ordumuz orada ___ bir zafer kazandı',opts:['عَظيمًا','شَديدة','فَريدة','كَثيرون']},
+  {s:'كَتَبوا مَلحَمة ___',ans:'فَريدة',h:'___ bir destan yazdılar',opts:['فَريدة','عَظيمًا','شَديدة','جَميلة']},
+  {s:'أَقرَأ سَطرًا من نَشيد ___',ans:'الاستِقلال',h:'___ Marşı\'ndan bir dize okuyayım',opts:['الاستِقلال','الجَيش','المَعركة','الأجداد']},
+  {s:'لا تَحسَبَنَّ ما تَحتَ رِجلَيكَ ___',ans:'تُرابًا',h:'ayaklarının altındaki şeyin sadece ___ olduğunu sanma',opts:['تُرابًا','كَفَناً','ثَمَناً','نَصراً']},
+  {s:'واحتَسِبْ لآلاف الراقِدين مِن دون ___',ans:'كَفَنْ',h:'kefensiz yatan binlerce ruhu an',opts:['كَفَنْ','ثَمَن','نَصر','سَطر']},
+  {s:'أنتَ ابنُ ___ لا تُؤذِ الأجداد',ans:'الشَّهيد',h:'sen ___ oğlusun',opts:['الشَّهيد','العَدوّ','المُعَلِّم','النَّشيد']},
+  {s:'لا تُفَرِّط بِجَنَّتِكَ وَلَو أَعطوكَ ___ بِلا ثَمَنْ',ans:'الكَونَ',h:'sana ___ bedelsiz verseler bile cennetinden vazgeçme',opts:['الكَونَ','التُّراب','المَعركة','الاستِقلال']}
+];
+
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+// ---- RENDER DIALOGUE ----
+function buildDialogue(){
+  var h='';
+  for(var i=0;i<SENTS.length;i++){
+    var s=SENTS[i];
+    var sp=SPEAKERS[s.speaker];
+    h+='<div class="dline">';
+    h+='<span class="spk" style="background:'+sp.color+'">'+sp.name+'</span>';
+    if(s.isPoem){
+      h+='<div class="poem-block">';
+      for(var li=0;li<s.poemLines.length;li++){
+        var pl=s.poemLines[li];
+        h+='<span class="poem-line">';
+        for(var wi=0;wi<pl.words.length;wi++){
+          h+='<span style="color:'+wc(wi)+'" title="'+pl.words[wi].e+'">'+pl.words[wi].a+' </span>';
+        }
+        h+='</span>';
+      }
+      h+='</div>';
+    } else {
+      h+='<span>';
+      for(var wi=0;wi<s.words.length;wi++){
+        h+='<span style="color:'+wc(wi)+'" title="'+s.words[wi].e+'">'+s.words[wi].a+'</span> ';
+      }
+      h+='</span>';
+    }
+    h+='</div>';
+  }
+  document.getElementById('dlg').innerHTML=h;
+}
+
+// ---- RENDER SENTENCE CARDS ----
+var globalHidden=false;
+function buildCards(){
+  var h='';
+  for(var i=0;i<SENTS.length;i++){
+    var s=SENTS[i];
+    var sp=SPEAKERS[s.speaker];
+    var arText='';
+    var wgHtml='';
+    if(s.isPoem){
+      var allW=[];
+      for(var li=0;li<s.poemLines.length;li++){
+        for(var wi=0;wi<s.poemLines[li].words.length;wi++) allW.push(s.poemLines[li].words[wi]);
+      }
+      arText='';
+      for(var li=0;li<s.poemLines.length;li++){
+        if(li>0) arText+=' / ';
+        for(var wi=0;wi<s.poemLines[li].words.length;wi++) arText+=s.poemLines[li].words[wi].a+' ';
+      }
+      for(var wi=0;wi<allW.length;wi++){
+        var c=wc(wi);
+        wgHtml+='<div class="wc" style="background:'+c+'18;border:1.5px solid '+c+'50">';
+        wgHtml+='<span class="war" style="color:'+c+'">'+allW[wi].a+'</span>';
+        wgHtml+='<span class="wen" style="color:'+c+'">'+allW[wi].e+'</span></div>';
+      }
+    } else {
+      for(var wi=0;wi<s.words.length;wi++) arText+=s.words[wi].a+' ';
+      for(var wi=0;wi<s.words.length;wi++){
+        var c=wc(wi);
+        wgHtml+='<div class="wc" style="background:'+c+'18;border:1.5px solid '+c+'50">';
+        wgHtml+='<span class="war" style="color:'+c+'">'+s.words[wi].a+'</span>';
+        wgHtml+='<span class="wen" style="color:'+c+'">'+s.words[wi].e+'</span></div>';
+      }
+    }
+    h+='<div class="sc">';
+    h+='<div class="sh2"><div style="flex-shrink:0;margin-top:3px"><span class="spk" style="background:'+sp.color+'">'+sp.name+'</span></div>';
+    h+='<div class="sar">'+arText+'</div></div>';
+    h+='<div class="sctl">';
+    h+='<button class="btn bg bs" onclick="toggleW('+i+')">🔤 Kelime Çevirisi</button>';
+    h+='<button class="btn bg bs" onclick="toggleFT('+i+')">📝 Tam Çeviri</button>';
+    h+='</div>';
+    h+='<div class="wg" id="wg'+i+'">'+wgHtml+'</div>';
+    h+='<div class="ft" id="ft'+i+'"><p>'+s.tr+'</p></div>';
+    h+='</div>';
+  }
+  document.getElementById('scards').innerHTML=h;
+}
+
+function toggleW(i){
+  var chips=document.getElementById('wg'+i).querySelectorAll('.wc');
+  var isHidden=chips.length>0&&chips[0].classList.contains('ht');
+  for(var j=0;j<chips.length;j++) chips[j].classList.toggle('ht',!isHidden);
+}
+function toggleFT(i){document.getElementById('ft'+i).classList.toggle('vis');}
+function toggleAll(){
+  globalHidden=!globalHidden;
+  var chips=document.querySelectorAll('.wc');
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('ht',globalHidden);
+}
+
+// ---- RENDER Q&A ----
+function buildQA(){
+  var h='';
+  for(var i=0;i<QAS.length;i++){
+    var q=QAS[i];
+    h+='<div class="qa">';
+    h+='<div class="qq"><div class="qn">'+(i+1)+'</div><div style="flex:1">'+q.q+'</div></div>';
+    h+='<div class="qbtns">';
+    h+='<button class="btn bg bs" onclick="toggleQP(\'qt'+i+'\')">🌐 Soruyu Çevir</button>';
+    h+='<button class="btn bg bs" onclick="toggleQP(\'qa'+i+'\')">💡 Cevap</button>';
+    h+='</div>';
+    h+='<div class="qp" id="qt'+i+'"><div class="qpi"><span class="enp">'+q.qt+'</span></div></div>';
+    h+='<div class="qp" id="qa'+i+'"><div class="qpi">'+q.a+'<span class="enp">'+q.at+'</span></div></div>';
+    h+='</div>';
+  }
+  document.getElementById('qasec').innerHTML=h;
+}
+function toggleQP(id){document.getElementById(id).classList.toggle('vis');}
+
+// ---- FLASHCARDS ----
+var fcData=[];
+var fcRound=1;
+function fcInit(){
+  fcData=shuffle(VOCAB).map(function(v){return{a:v.a,e:v.e,flipped:false,mastered:false};});
+  document.getElementById('fcrc').classList.remove('vis');
+  fcRender();
+}
+function fcRender(){
+  document.getElementById('fcrnd').textContent=fcRound;
+  var mast=0; for(var i=0;i<fcData.length;i++) if(fcData[i].mastered) mast++;
+  document.getElementById('fcstat').innerHTML='<div class="stat">Tur <span>'+fcRound+'</span></div><div class="stat">Öğrenilen <span>'+mast+'/'+fcData.length+'</span></div>';
+  var h='';
+  for(var i=0;i<fcData.length;i++){
+    var c=fcData[i];
+    var mastLabel=c.mastered?'<span class="fcm-label">✓ ÖĞRENİLDİ</span>':'<span class="hint">👆 çeviri için dokun</span>';
+    h+='<div class="fc'+(c.mastered?' fcm':'')+(c.flipped?' fl':'')+'" id="fc'+i+'" onclick="fcFlip('+i+')">';
+    h+='<div class="fc-front"><span class="ar">'+c.a+'</span>'+mastLabel+'</div>';
+    h+='<div class="fc-back"><div class="tr-txt"><span>'+c.e+'</span>';
+    if(!c.mastered) h+='<button class="mastbtn2" onclick="event.stopPropagation();fcMast('+i+')">✓ Öğrendim</button>';
+    h+='</div></div>';
+    h+='</div>';
+  }
+  document.getElementById('fcg').innerHTML=h;
+}
+function fcFlip(i){
+  if(fcData[i].mastered) return;
+  fcData[i].flipped=!fcData[i].flipped;
+  fcRender();
+}
+function fcMast(i){
+  fcData[i].mastered=true;
+  fcRender();
+  var all=true; for(var j=0;j<fcData.length;j++) if(!fcData[j].mastered){all=false;break;}
+  if(all){
+    setTimeout(function(){
+      document.getElementById('fcrc').classList.add('vis');
+      fcRound++;
+      setTimeout(fcInit,2000);
+    },300);
+  }
+}
+function fcShuffle(){fcData=shuffle(fcData);fcRender();}
+function fcReset(){fcRound++;fcInit();}
+
+// ---- MATCH GAME ----
+var mState={sel:null,pairs:[],arItems:[],enItems:[],matched:[],errors:0,round:1};
+function mStart(){
+  var pool=shuffle(VOCAB).slice(0,6);
+  mState.pairs=pool;
+  mState.arItems=shuffle(pool.map(function(v,i){return{id:i,text:v.a};}));
+  mState.enItems=shuffle(pool.map(function(v,i){return{id:i,text:v.e};}));
+  mState.matched=[];
+  mState.errors=0;
+  mState.sel=null;
+  document.getElementById('mrc').classList.remove('vis');
+  mRender();
+}
+function mRender(){
+  document.getElementById('mstat').innerHTML='<div class="stat">Tur <span>'+mState.round+'</span></div><div class="stat">Hata <span>'+mState.errors+'</span></div><div class="stat">Eşlenen <span>'+mState.matched.length+'/6</span></div>';
+  var ah='',eh='';
+  for(var i=0;i<mState.arItems.length;i++){
+    var it=mState.arItems[i];
+    var cls=mState.matched.indexOf(it.id)>=0?' mat':'';
+    ah+='<div class="mi'+cls+'" id="ma'+it.id+'" onclick="mSel('+it.id+',\'ar\')">'+it.text+'</div>';
+  }
+  for(var i=0;i<mState.enItems.length;i++){
+    var it=mState.enItems[i];
+    var cls=mState.matched.indexOf(it.id)>=0?' mat':'';
+    eh+='<div class="mi'+cls+'" id="me'+it.id+'" onclick="mSel('+it.id+',\'en\')""><span class="enl">'+it.text+'</span></div>';
+  }
+  document.getElementById('marc').innerHTML=ah;
+  document.getElementById('menc').innerHTML=eh;
+  mStars();
+}
+function mSel(id,type){
+  if(mState.matched.indexOf(id)>=0) return;
+  var sel=mState.sel;
+  if(!sel){
+    mState.sel={id:id,type:type};
+    var el=document.getElementById((type=='ar'?'ma':'me')+id);
+    if(el) el.classList.add('ms');
+    return;
+  }
+  if(sel.type==type){
+    var old=document.getElementById((sel.type=='ar'?'ma':'me')+sel.id);
+    if(old) old.classList.remove('ms');
+    mState.sel={id:id,type:type};
+    var el=document.getElementById((type=='ar'?'ma':'me')+id);
+    if(el) el.classList.add('ms');
+    return;
+  }
+  var match=(sel.id==id);
+  if(match){
+    mState.matched.push(id);
+    var ea=document.getElementById('ma'+id),eb=document.getElementById('me'+id);
+    if(ea){ea.classList.remove('ms');ea.classList.add('mat');}
+    if(eb){eb.classList.remove('ms');eb.classList.add('mat');}
+    mState.sel=null;
+    if(mState.matched.length==mState.pairs.length){
+      setTimeout(function(){
+        document.getElementById('mrc').classList.add('vis');
+        mState.round++;
+        setTimeout(mStart,2000);
+      },400);
+    }
+  } else {
+    mState.errors++;
+    var els=[document.getElementById('ma'+sel.id),document.getElementById('me'+id)];
+    for(var k=0;k<els.length;k++){
+      if(els[k]){els[k].classList.remove('ms');els[k].classList.add('mw');}
+    }
+    (function(elArr){setTimeout(function(){for(var k=0;k<elArr.length;k++) if(elArr[k]) elArr[k].classList.remove('mw');},450);})(els);
+    mState.sel=null;
+    mStars();
+  }
+  mRender();
+}
+function mStars(){
+  var e=mState.errors;
+  document.getElementById('mstars').textContent=e==0?'★★★':e<=2?'★★☆':'★☆☆';
+}
+
+// ---- FILL BLANK ----
+var fbState={qs:[],cur:0,score:0,ans:[],round:1};
+function fbStart(){
+  fbState.qs=shuffle(FBBANK).slice(0,5);
+  fbState.cur=0; fbState.score=0;
+  fbState.ans=new Array(5).fill(null);
+  document.getElementById('fbres').classList.remove('vis');
+  fbRender();
+}
+function fbRender(){
+  var prog='';
+  for(var i=0;i<fbState.qs.length;i++){
+    prog+='<div class="fbd'+(i<fbState.cur?' dn':i==fbState.cur?' cur':'')+'"></div>';
+  }
+  document.getElementById('fbprog').innerHTML=prog;
+  document.getElementById('fbstat').innerHTML='<div class="stat">Tur <span>'+fbState.round+'</span></div><div class="stat">Puan <span>'+fbState.score+'/'+fbState.qs.length+'</span></div>';
+  var h='';
+  for(var i=0;i<fbState.qs.length;i++){
+    var q=fbState.qs[i];
+    var ans=fbState.ans[i];
+    var blanked=q.s.replace('___','<span class="fbbl">'+(ans||'___')+'</span>');
+    var opts=shuffle(q.opts);
+    var opth='';
+    for(var j=0;j<opts.length;j++){
+      var cls='fbopt';
+      if(ans){
+        if(opts[j]==q.ans) cls+=' cor';
+        else if(opts[j]==ans&&ans!=q.ans) cls+=' wrg';
+      }
+      opth+='<div class="'+cls+'" onclick="fbCheck('+i+',\''+opts[j]+'\')">'+opts[j]+'</div>';
+    }
+    h+='<div class="fbc'+(i==fbState.cur?' act':'')+'" id="fbc'+i+'">';
+    h+='<div class="fbs">'+blanked+'</div>';
+    h+='<div class="fbh">&#128161; '+q.h+'</div>';
+    h+='<div class="fbo">'+opth+'</div>';
+    h+='</div>';
+  }
+  document.getElementById('fbcards').innerHTML=h;
+}
+function fbCheck(i,chosen){
+  if(fbState.ans[i]) return;
+  fbState.ans[i]=chosen;
+  if(chosen==fbState.qs[i].ans) fbState.score++;
+  fbRender();
+  setTimeout(function(){
+    if(i<fbState.qs.length-1){fbState.cur=i+1;fbRender();}
+    else fbShowRes();
+  },900);
+}
+function fbShowRes(){
+  document.getElementById('fbcards').innerHTML='';
+  var s=fbState.score,t=fbState.qs.length;
+  document.getElementById('fbscore').textContent=s+' / '+t;
+  document.getElementById('fbmsg').textContent=s==t?'Mükemmel! Tebrikler!':s>=4?'Harika! Neredeyse tam!':s>=3?'İyi çaba! Pratik yapmaya devam et!':'Çalışmaya devam et — başaracaksın!';
+  document.getElementById('fbres').classList.add('vis');
+  fbState.round++;
+}
+
+// INIT
+buildDialogue();
+buildCards();
+buildQA();
+fcInit();
+mStart();
+fbStart();
+</script>
+</body>
+</html>
